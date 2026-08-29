@@ -1,0 +1,8 @@
+{
+  "name": "Remix Foome - Food Social",
+  "description": "A social media application for food lovers with FIT and FUN modes, allowing photo capturing and collection management.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}

@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "posts": {
+      "fields": [
+        { "name": "userId", "type": "string" },
+        { "name": "userName", "type": "string" },
+        { "name": "avatar", "type": "string" },
+        { "name": "images", "type": "string[]" },
+        { "name": "description", "type": "string" },
+        { "name": "likes", "type": "number" },
+        { "name": "likedBy", "type": "string[]" },
+        { "name": "category", "type": "string" },
+        { "name": "tags", "type": "string[]" },
+        { "name": "location", "type": "string" },
+        { "name": "createdAt", "type": "timestamp" },
+        { "name": "type", "type": "string" },
+        { "name": "foodTags", "type": "string[]" }
+      ]
+    },
+    "users": {
+      "fields": [
+        { "name": "name", "type": "string" },
+        { "name": "handle", "type": "string" },
+        { "name": "bio", "type": "string" },
+        { "name": "avatar", "type": "string" },
+        { "name": "cover", "type": "string" }
+      ]
+    }
+  },
+  "firestore": {
+    "rules": {
+      "version": "2",
+      "collections": [
+        {
+          "name": "posts",
+          "match": "/posts/{postId}",
+          "rules": [
+            { "action": "read", "condition": "true" },
+            { "action": "create", "condition": "request.auth != null && request.resource.data.userId == request.auth.uid" },
+            { "action": "update", "condition": "request.auth != null" },
+            { "action": "delete", "condition": "request.auth != null && resource.data.userId == request.auth.uid" }
+          ]
+        },
+        {
+          "name": "users",
+          "match": "/users/{userId}",
+          "rules": [
+            { "action": "read", "condition": "true" },
+            { "action": "write", "condition": "request.auth != null && request.auth.uid == userId" }
+          ]
+        }
+      ]
+    }
+  }
+}

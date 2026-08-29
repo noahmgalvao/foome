@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+    <title>Foome</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom utility for hiding scrollbars */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      /* Prevent pull-to-refresh on mobile default browser behavior */
+      body {
+        overscroll-behavior-y: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        background-color: #f9fafb;
+      }
+      
+      .touch-pan-x {
+        touch-action: pan-x;
+      }
+      
+      .no-swipe-zone {
+        /* Marker class for JS */
+      }
+      
+      /* Like Animation */
+      @keyframes like-bounce {
+        0% { transform: scale(0); opacity: 0; }
+        40% { transform: scale(1.2); opacity: 1; }
+        70% { transform: scale(0.9); opacity: 1; }
+        100% { transform: scale(1); opacity: 0; }
+      }
+      .animate-like {
+        animation: like-bounce 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      }
+
+      /* Fade In */
+      @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .animate-fade-in {
+        animation: fade-in 0.2s ease-out forwards;
+      }
+      
+      /* Dropdown Scale */
+      @keyframes scale-in {
+        from { transform: scale(0.95); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+      }
+      .animate-scale-in {
+        animation: scale-in 0.1s ease-out forwards;
+      }
+
+      /* Spinner */
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      .animate-spin-slow {
+        animation: spin 1s linear infinite;
+      }
+
+      .safe-pb {
+        padding-bottom: env(safe-area-inset-bottom, 20px);
+      }
+      
+      .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: white;
+      }
+      
+      /* Ensure dialogs are above everything */
+      .z-dialog {
+        z-index: 100;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
