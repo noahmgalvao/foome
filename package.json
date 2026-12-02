@@ -9,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@types/google.maps": "^3.67.0",
+    "@vis.gl/react-google-maps": "^1.10.2",
     "clsx": "^2.1.1",
     "firebase": "^12.18.0",
     "lucide-react": "^0.555.0",
